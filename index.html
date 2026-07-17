@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller investigativo · Portafolio Frontend</title>
+  <meta name="description" content="Portafolio de Diego y Jorge, aprendiz ADSO en formación como desarrollador frontend. Proyectos construidos con HTML5 semántico y CSS3." />
+
+  <!-- Tipografías: JetBrains Mono para anotaciones técnicas, Work Sans para el cuerpo de texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<!-- ID en el elemento raíz: identifica el contenedor único de todo el portafolio -->
+<body id="portafolio-app">
+
+  <a class="enlace-salto" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- ========== HEADER: navegación superior (Flexbox requerido por la guía) ========== -->
+  <header class="cabecera" id="cabecera-principal">
+    <div class="cabecera__marca">
+      <span class="cabecera__logo">DJ </span>
+      <span class="cabecera__nombre">Diego Vargas / Jorge Diaz</span>
+    </div>
+
+    <nav class="cabecera__nav" aria-label="Navegación principal">
+      <ul class="nav__lista">
+        <li><a class="nav__enlace" href="#inicio">Inicio</a></li>
+        <li><a class="nav__enlace" href="#sobre-mi">Sobre mí</a></li>
+        <li><a class="nav__enlace" href="#proyectos">Proyectos</a></li>
+        <li><a class="nav__enlace" href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN: contenedor del contenido dinámico principal ========== -->
+  <main id="contenido-principal">
+
+    <!-- ----- SECCIÓN 1: HERO / INICIO ----- -->
+    <section class="seccion seccion--hero" id="inicio">
+      <div class="hero__contenido">
+        <p class="etiqueta-hoja">Hoja N.01 — Inicio</p>
+        <h1 class="hero__titulo">
+          <span class="hero__linea">Diseño con estructura.</span>
+          <span class="hero__linea">Código con propósito.</span>
+        </h1>
+        <p class="hero__subtitulo">
+          Soy aprendiz de Análisis y Desarrollo de Software (SENA) enfocado en
+          maquetación web. Construyo interfaces semánticas, responsivas y
+          cuidadosamente medidas, como quien traza un plano antes de levantar
+          una estructura.
+        </p>
+        <div class="hero__acciones">
+          <a href="#proyectos" class="boton boton--primario">Ver proyectos</a>
+          <a href="#contacto" class="boton boton--secundario">Hablemos</a>
+        </div>
+      </div>
+
+      <div class="hero__plano" aria-hidden="true">
+        <span class="coordenada coordenada--x">X · 24.7</span>
+        <span class="coordenada coordenada--y">Y · 118.3</span>
+        <div class="hero__marco"></div>
+      </div>
+    </section>
+
+    <!-- ----- SECCIÓN 2: SOBRE MÍ ----- -->
+    <section class="seccion" id="sobre-mi">
+      <p class="etiqueta-hoja">Hoja N.02 — Sobre mí</p>
+
+      <div class="sobre-mi__grid">
+        <div class="sobre-mi__marco" aria-hidden="true">
+          <div class="sobre-mi__foto">MR</div>
+        </div>
+
+        <div class="sobre-mi__texto">
+          <h2 class="seccion__titulo">De boceto a interfaz funcional</h2>
+          <p>
+            Vengo del mundo del dibujo técnico antes que del código: por eso
+            entiendo cada página como un plano con reglas de proporción,
+            jerarquía y medida. Hoy aplico ese mismo criterio al maquetar con
+            HTML5 semántico y CSS3, cuidando que cada sección tenga un
+            propósito claro antes de pensar en el estilo.
+          </p>
+          <p>
+            Este taller investigativo fue el punto de partida: aquí aplico en
+            código lo que documenté en la fase teórica sobre selectores,
+            Flexbox, CSS Grid, diseño adaptativo y animaciones.
+          </p>
+
+          <ul class="lista-habilidades">
+            <li class="etiqueta">HTML5 Semántico</li>
+            <li class="etiqueta">CSS Grid</li>
+            <li class="etiqueta">Flexbox</li>
+            <li class="etiqueta">Responsive Design</li>
+            <li class="etiqueta">Animaciones CSS</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----- SECCIÓN 3: PROYECTOS (CSS Grid requerido por la guía) ----- -->
+    <section class="seccion" id="proyectos">
+      <p class="etiqueta-hoja">Hoja N.03 — Proyectos</p>
+      <h2 class="seccion__titulo">Piezas construidas con intención</h2>
+
+      <div class="proyectos__rejilla">
+
+        <article class="tarjeta-proyecto">
+          <span class="tarjeta-proyecto__marca">01</span>
+          <h3 class="tarjeta-proyecto__titulo">Rediseño Editorial</h3>
+          <p class="tarjeta-proyecto__descripcion">
+            Blog de noticias tecnológicas reconstruido con una rejilla de
+            artículos en CSS Grid y tipografía jerarquizada para mejorar la
+            lectura en bloques largos de texto.
+          </p>
+          <ul class="tarjeta-proyecto__tags">
+            <li class="etiqueta etiqueta--mini">HTML5</li>
+            <li class="etiqueta etiqueta--mini">CSS Grid</li>
+          </ul>
+          <div class="tarjeta-proyecto__enlaces">
+            <a href="#" class="enlace-proyecto">Ver demo →</a>
+            <a href="#" class="enlace-proyecto enlace-proyecto--secundario">Código</a>
+          </div>
+        </article>
+
+        <article class="tarjeta-proyecto">
+          <span class="tarjeta-proyecto__marca">02</span>
+          <h3 class="tarjeta-proyecto__titulo">Panel de Tareas</h3>
+          <p class="tarjeta-proyecto__descripcion">
+            Tablero de tareas tipo kanban con columnas alineadas mediante
+            Flexbox, pensado para organizar el propio flujo de trabajo del
+            taller práctico.
+          </p>
+          <ul class="tarjeta-proyecto__tags">
+            <li class="etiqueta etiqueta--mini">Flexbox</li>
+            <li class="etiqueta etiqueta--mini">CSS3</li>
+          </ul>
+          <div class="tarjeta-proyecto__enlaces">
+            <a href="#" class="enlace-proyecto">Ver demo →</a>
+            <a href="#" class="enlace-proyecto enlace-proyecto--secundario">Código</a>
+          </div>
+        </article>
+
+        <article class="tarjeta-proyecto">
+          <span class="tarjeta-proyecto__marca">03</span>
+          <h3 class="tarjeta-proyecto__titulo">Landing E-commerce</h3>
+          <p class="tarjeta-proyecto__descripcion">
+            Página de aterrizaje para una tienda ficticia, con punto de
+            quiebre en 768px y menú que se reorganiza en vertical en
+            pantallas móviles.
+          </p>
+          <ul class="tarjeta-proyecto__tags">
+            <li class="etiqueta etiqueta--mini">Responsive</li>
+            <li class="etiqueta etiqueta--mini">Media Queries</li>
+          </ul>
+          <div class="tarjeta-proyecto__enlaces">
+            <a href="#" class="enlace-proyecto">Ver demo →</a>
+            <a href="#" class="enlace-proyecto enlace-proyecto--secundario">Código</a>
+          </div>
+        </article>
+
+        <article class="tarjeta-proyecto">
+          <span class="tarjeta-proyecto__marca">04</span>
+          <h3 class="tarjeta-proyecto__titulo">Clon de Dashboard</h3>
+          <p class="tarjeta-proyecto__descripcion">
+            Panel administrativo con tarjetas de métricas distribuidas en
+            CSS Grid y microinteracciones sutiles con @keyframes al cargar
+            cada indicador.
+          </p>
+          <ul class="tarjeta-proyecto__tags">
+            <li class="etiqueta etiqueta--mini">CSS Grid</li>
+            <li class="etiqueta etiqueta--mini">Keyframes</li>
+          </ul>
+          <div class="tarjeta-proyecto__enlaces">
+            <a href="#" class="enlace-proyecto">Ver demo →</a>
+            <a href="#" class="enlace-proyecto enlace-proyecto--secundario">Código</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ----- SECCIÓN 4: CONTACTO ----- -->
+    <section class="seccion seccion--contacto" id="contacto">
+      <p class="etiqueta-hoja">Hoja N.04 — Contacto</p>
+      <h2 class="seccion__titulo">Construyamos algo juntos</h2>
+      <p class="contacto__texto">
+        Si tienes una idea, un proyecto de práctica o simplemente quieres
+        hablar de maquetación web, escríbeme por cualquiera de estos medios.
+      </p>
+
+      <div class="contacto__medios">
+        <a class="medio-contacto" href="mailto:mateo.rueda@example.com">
+          <svg class="medio-contacto__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="M3 7l9 6 9-6"/>
+          </svg>
+          <span>github.com/dievargas</span>
+        </a>
+        <a class="medio-contacto" href="https://github.com/" target="_blank" rel="noopener">
+          <svg class="medio-contacto__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/>
+          </svg>
+          <span>github.com/jorggetro</span>
+        </a>
+    
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER: pie de página (Flexbox requerido por la guía) ========== -->
+  <footer class="pie" id="pie-pagina">
+    <div class="pie__contenido">
+      <p class="pie__copy">Diego Vargas / Jorge Diaz. Hecho con HTML5 y CSS3.</p>
+
+      <ul class="pie__enlaces">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <ul class="pie__redes">
+        <li>
+          <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="8" y1="11" x2="8" y2="16"/>
+              <line x1="8" y1="8" x2="8" y2="8"/>
+              <path d="M12 16v-3.5a1.75 1.75 0 0 1 3.5 0V16"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

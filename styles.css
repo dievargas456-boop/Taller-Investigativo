@@ -1,0 +1,690 @@
+/* ============================================================
+   PORTAFOLIO — Mateo Rueda
+   Concepto visual: "plano técnico" (blueprint). El fondo azul
+   profundo, la cuadrícula de fondo, las anotaciones tipo
+   coordenada y las marcas de esquina en las tarjetas imitan un
+   plano de arquitectura: encaja con la idea de "estructurar"
+   una página con HTML5 semántico y CSS3.
+
+   Índice:
+   1. Variables y reseteo base
+   2. Utilidades y layout general
+   3. Header / navegación        -> FLEXBOX (requerido)
+   4. Hero / inicio               -> @keyframes (requerido)
+   5. Sobre mí
+   6. Proyectos                   -> CSS GRID (requerido)
+   7. Tarjeta de proyecto          -> FLEXBOX interno + transition (requerido)
+   8. Contacto
+   9. Footer                      -> FLEXBOX (requerido)
+   10. Media query 768px          -> Mobile-First (requerido)
+   11. Accesibilidad y detalles extra
+   ============================================================ */
+
+/* ---------- 1. Variables y reseteo base ---------- */
+:root {
+  /* Paleta "plano técnico" */
+  --azul-plano: #0f2a44;         /* fondo principal, papel del plano */
+  --azul-plano-claro: #16395c;   /* superficies elevadas: tarjetas, header */
+  --linea-tecnica: #3e6e96;      /* líneas de cuadrícula y bordes */
+  --linea-tecnica-suave: rgba(62, 110, 150, 0.35);
+  --texto-principal: #eaf1f6;    /* texto principal, casi blanco azulado */
+  --texto-secundario: #9fb8cc;   /* texto secundario / descripciones */
+  --acento: #f2a63b;             /* naranja de anotación, CTA y hover */
+  --acento-oscuro: #c97f1e;
+
+  --fuente-tecnica: "JetBrains Mono", "Courier New", monospace;
+  --fuente-cuerpo: "Work Sans", -apple-system, sans-serif;
+
+  --ancho-maximo: 1120px;
+  --radio: 10px;
+  --transicion-suave: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--azul-plano);
+  color: var(--texto-principal);
+  line-height: 1.6;
+  /* Cuadrícula de fondo tipo papel milimetrado, muy sutil */
+  background-image:
+    linear-gradient(var(--linea-tecnica-suave) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea-tecnica-suave) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-tecnica);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- 2. Utilidades y layout general ---------- */
+.enlace-salto {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--acento);
+  color: var(--azul-plano);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--fuente-tecnica);
+  z-index: 100;
+}
+
+.enlace-salto:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.seccion {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+}
+
+.seccion__titulo {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.5rem;
+  color: var(--texto-principal);
+}
+
+.etiqueta-hoja {
+  font-family: var(--fuente-tecnica);
+  color: var(--acento);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.etiqueta {
+  font-family: var(--fuente-tecnica);
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+  border: 1px solid var(--linea-tecnica);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+}
+
+.etiqueta--mini {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.7rem;
+}
+
+.boton {
+  display: inline-block;
+  font-family: var(--fuente-tecnica);
+  font-size: 0.9rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radio);
+  border: 1.5px solid transparent;
+  transition: transform var(--transicion-suave), background-color var(--transicion-suave), border-color var(--transicion-suave);
+}
+
+.boton--primario {
+  background-color: var(--acento);
+  color: var(--azul-plano);
+}
+
+.boton--primario:hover {
+  background-color: var(--acento-oscuro);
+  transform: translateY(-2px);
+}
+
+.boton--secundario {
+  border-color: var(--linea-tecnica);
+  color: var(--texto-principal);
+}
+
+.boton--secundario:hover {
+  border-color: var(--acento);
+  color: var(--acento);
+  transform: translateY(-2px);
+}
+
+/* ---------- 3. Header / navegación ---------- */
+/* FLEXBOX requerido: distribución horizontal uniforme de la barra */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: rgba(15, 42, 68, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--linea-tecnica-suave);
+}
+
+.cabecera__marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fuente-tecnica);
+}
+
+.cabecera__logo {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1.5px solid var(--acento);
+  border-radius: 50%;
+  color: var(--acento);
+  font-size: 0.85rem;
+}
+
+.cabecera__nombre {
+  font-weight: 600;
+}
+
+.nav__lista {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav__enlace {
+  font-family: var(--fuente-tecnica);
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  position: relative;
+  padding-bottom: 0.2rem;
+  transition: color var(--transicion-suave);
+}
+
+.nav__enlace::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--acento);
+  transition: width var(--transicion-suave);
+}
+
+.nav__enlace:hover,
+.nav__enlace:focus-visible {
+  color: var(--texto-principal);
+}
+
+.nav__enlace:hover::after,
+.nav__enlace:focus-visible::after {
+  width: 100%;
+}
+
+/* ---------- 4. Hero / inicio ---------- */
+.seccion--hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: 88vh;
+  padding-top: 4rem;
+}
+
+.hero__contenido {
+  max-width: 640px;
+}
+
+.hero__titulo {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin-bottom: 1.5rem;
+}
+
+/* @keyframes requerido: el título "se traza" de abajo hacia arriba al cargar */
+.hero__linea {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: revelar-plano 0.8s ease-out forwards;
+}
+
+.hero__linea:nth-child(2) {
+  animation-delay: 0.22s;
+  color: var(--acento);
+}
+
+@keyframes revelar-plano {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__subtitulo {
+  color: var(--texto-secundario);
+  font-size: 1.05rem;
+  max-width: 52ch;
+  margin-bottom: 2.25rem;
+}
+
+.hero__acciones {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Decoración tipo plano técnico: marco + coordenadas */
+.hero__plano {
+  position: relative;
+  flex-shrink: 0;
+  width: 280px;
+  height: 320px;
+  display: none; /* se muestra desde tablet en adelante, ver media query */
+}
+
+.hero__marco {
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed var(--linea-tecnica);
+  border-radius: var(--radio);
+}
+
+.hero__marco::before,
+.hero__marco::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--acento);
+}
+
+.hero__marco::before {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.hero__marco::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+}
+
+.coordenada {
+  position: absolute;
+  font-family: var(--fuente-tecnica);
+  font-size: 0.7rem;
+  color: var(--texto-secundario);
+}
+
+.coordenada--x {
+  top: -1.75rem;
+  left: 0;
+}
+
+.coordenada--y {
+  bottom: -1.75rem;
+  right: 0;
+}
+
+/* ---------- 5. Sobre mí ---------- */
+#sobre-mi {
+  background-color: var(--azul-plano-claro);
+  border-top: 1px solid var(--linea-tecnica-suave);
+  border-bottom: 1px solid var(--linea-tecnica-suave);
+}
+
+/* Extra: también se usa CSS Grid aquí para el layout foto + texto */
+.sobre-mi__grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.sobre-mi__marco {
+  aspect-ratio: 1 / 1.1;
+  border: 1.5px dashed var(--linea-tecnica);
+  border-radius: var(--radio);
+  display: grid;
+  place-items: center;
+}
+
+.sobre-mi__foto {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background-color: var(--acento);
+  color: var(--azul-plano);
+  display: grid;
+  place-items: center;
+  font-family: var(--fuente-tecnica);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.sobre-mi__texto p {
+  color: var(--texto-secundario);
+  margin-bottom: 1.1rem;
+  max-width: 62ch;
+}
+
+.lista-habilidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- 6. Proyectos ---------- */
+/* CSS GRID requerido: rejilla de tarjetas de proyecto */
+.proyectos__rejilla {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobile-First: una columna por defecto */
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+/* ---------- 7. Tarjeta de proyecto ---------- */
+.tarjeta-proyecto {
+  position: relative;
+  background-color: var(--azul-plano-claro);
+  border: 1px solid var(--linea-tecnica-suave);
+  border-radius: var(--radio);
+  padding: 2rem;
+  /* FLEXBOX requerido: distribución interna de la tarjeta */
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: transform var(--transicion-suave), box-shadow var(--transicion-suave), border-color var(--transicion-suave);
+}
+
+/* Marcas de esquina tipo "crop mark" de plano técnico */
+.tarjeta-proyecto::before,
+.tarjeta-proyecto::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--linea-tecnica);
+  transition: border-color var(--transicion-suave);
+}
+
+.tarjeta-proyecto::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.tarjeta-proyecto::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+
+/* transition requerido: escala + sombra suave al pasar el cursor */
+.tarjeta-proyecto:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  border-color: var(--acento);
+}
+
+.tarjeta-proyecto:hover::before,
+.tarjeta-proyecto:hover::after {
+  border-color: var(--acento);
+}
+
+.tarjeta-proyecto__marca {
+  font-family: var(--fuente-tecnica);
+  color: var(--acento);
+  font-size: 0.85rem;
+}
+
+.tarjeta-proyecto__titulo {
+  font-size: 1.25rem;
+}
+
+.tarjeta-proyecto__descripcion {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  flex-grow: 1; /* empuja los enlaces hacia abajo, tarjetas parejas */
+}
+
+.tarjeta-proyecto__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tarjeta-proyecto__enlaces {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.enlace-proyecto {
+  font-family: var(--fuente-tecnica);
+  font-size: 0.85rem;
+  color: var(--acento);
+  transition: color var(--transicion-suave);
+}
+
+.enlace-proyecto--secundario {
+  color: var(--texto-secundario);
+}
+
+.enlace-proyecto:hover {
+  color: var(--texto-principal);
+}
+
+/* ---------- 8. Contacto ---------- */
+.seccion--contacto {
+  text-align: center;
+}
+
+.contacto__texto {
+  color: var(--texto-secundario);
+  max-width: 52ch;
+  margin: 0 auto 2.5rem;
+}
+
+.contacto__medios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.medio-contacto {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--linea-tecnica);
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-family: var(--fuente-tecnica);
+  font-size: 0.85rem;
+  transition: border-color var(--transicion-suave), color var(--transicion-suave), transform var(--transicion-suave);
+}
+
+.medio-contacto__icono {
+  width: 18px;
+  height: 18px;
+}
+
+.medio-contacto:hover {
+  border-color: var(--acento);
+  color: var(--acento);
+  transform: translateY(-2px);
+}
+
+/* ---------- 9. Footer ---------- */
+.pie {
+  border-top: 1px solid var(--linea-tecnica-suave);
+  padding: 2.5rem 1.5rem;
+}
+
+/* FLEXBOX requerido: centrado horizontal y vertical de contacto/redes */
+.pie__contenido {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.pie__copy {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+.pie__enlaces {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.pie__enlaces a:hover {
+  color: var(--acento);
+}
+
+.pie__redes {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pie__redes svg {
+  width: 20px;
+  height: 20px;
+  color: var(--texto-secundario);
+  transition: color var(--transicion-suave);
+}
+
+.pie__redes a:hover svg {
+  color: var(--acento);
+}
+
+/* ============================================================
+   10. MEDIA QUERY — punto de quiebre obligatorio en 768px
+   Enfoque Mobile-First: los estilos base ya son para móvil;
+   aquí se agregan/ajustan reglas para pantallas más grandes.
+   ============================================================ */
+@media screen and (min-width: 769px) {
+  .nav__lista {
+    flex-direction: row; /* ya es row por defecto, explícito por claridad */
+  }
+
+  .hero__plano {
+    display: block;
+  }
+
+  .proyectos__rejilla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (min-width: 1000px) {
+  .proyectos__rejilla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Regla explícita "menor a 768px": el menú se reorganiza en vertical */
+@media screen and (max-width: 768px) {
+  .cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .nav__lista {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .seccion--hero {
+    flex-direction: column;
+    text-align: left;
+    min-height: auto;
+    padding-top: 3rem;
+  }
+
+  .sobre-mi__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre-mi__marco {
+    width: 140px;
+    margin: 0 auto;
+  }
+
+  .pie__contenido {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Ajuste adicional para móviles muy pequeños (extra, no pedido por la guía) */
+@media screen and (max-width: 420px) {
+  .seccion {
+    padding: 4rem 1.25rem;
+  }
+
+  .hero__acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .boton {
+    text-align: center;
+  }
+}
+
+/* ---------- 11. Accesibilidad y detalles extra ---------- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
